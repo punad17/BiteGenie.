@@ -13,6 +13,7 @@ WORKDIR /app
 COPY composer.json ./
 RUN composer install --no-dev --no-interaction --prefer-dist --no-scripts
 COPY . .
+COPY Caddyfile /etc/caddy/Caddyfile
 COPY --from=frontend /app/public/build ./public/build
 RUN composer dump-autoload --no-dev --optimize && php artisan package:discover --ansi \
     && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
